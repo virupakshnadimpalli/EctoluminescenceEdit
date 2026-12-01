@@ -51,25 +51,26 @@ public class EquipmentRendererMixin {
 
     @Inject(
             method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V",
-            at = @At(value = "FIELD", target = "Lnet/minecraft/core/component/DataComponents;TRIM:Lnet/minecraft/core/component/DataComponentType;", opcode = Opcodes.GETSTATIC),
+            at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;trimTextureLookup:Ljava/util/function/Function;", opcode = Opcodes.GETFIELD),
             cancellable = true
     )
-    private <S> void render(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> equipmentAssetId, Model<? super S> model, S state, ItemStack itemStack, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, @Nullable Identifier playerTextureOverride, int outlineColor, int order, CallbackInfo ci, @Local(argsOnly = true, name = "outlineColor") int j) {
+    private <S> void render(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> equipmentAssetId, Model<? super S> model, S state, ItemStack itemStack, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, @Nullable Identifier playerTextureOverride, int outlineColor, int order, CallbackInfo ci, @Local(name = "nextOrder") int nextOrder) {
         ArmorTrim armorTrim = itemStack.get(DataComponents.TRIM);
         if (armorTrim != null) {
             // Trim rendering function
             Function3<EchoingKeyframe, Float, Integer, Void> renderTrim = (keyframe, alphaBlend, o) -> {
                 if (keyframe.hidden()) return null;
+                ArmorTrim renderedTrim = keyframe.toTrim(armorTrim);
                 PalettedTextureManager.Handle texture = trimTextureLookup.apply(
                         new EquipmentLayerRenderer.TrimTextureKey(
-                                keyframe.toTrim(armorTrim),
+                                renderedTrim,
                                 layerType,
                                 equipmentAssets.get(equipmentAssetId)));
                 submitNodeCollector.order(o).submitModel(
                         model,
                         state,
                         poseStack,
-                        RenderTypes.entityTranslucent(texture.textureLocation()),
+                        RenderTypes.armorTrim(texture.textureLocation(), renderedTrim.pattern().value().decal()),
                         keyframe.glowing() ? EctoluminescenceClient.GLOW_STRENGTH : lightCoords,
                         OverlayTexture.NO_OVERLAY,
                         ARGB.multiplyAlpha(0xFFFFFFFF, alphaBlend),
@@ -90,16 +91,16 @@ public class EquipmentRendererMixin {
 
                     Pair<EchoingKeyframe, EchoingKeyframe> pair = EchoingKeyframe.buildKeyFrames(itemStack, Math.floorDiv(time, 10L));
                     if (pair.getSecond().hidden()) {
-                        renderTrim.apply(pair.getFirst(), w, ++j);
+                        renderTrim.apply(pair.getFirst(), w, nextOrder++);
                     } else {
-                        renderTrim.apply(pair.getFirst(), 1.0f, ++j);
-                        renderTrim.apply(pair.getSecond(), 1.0f - w, ++j);
+                        renderTrim.apply(pair.getFirst(), 1.0f, nextOrder++);
+                        renderTrim.apply(pair.getSecond(), 1.0f - w, nextOrder++);
                     }
                     ci.cancel();
                     return;
                 }
             }
-            renderTrim.apply(EchoingKeyframe.of(armorTrim), 1.0f, ++j);
+            renderTrim.apply(EchoingKeyframe.of(armorTrim), 1.0f, nextOrder++);
         }
         ci.cancel();
     }

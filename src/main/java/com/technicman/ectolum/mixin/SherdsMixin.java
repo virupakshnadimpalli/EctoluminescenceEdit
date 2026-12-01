@@ -7,7 +7,7 @@ import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.entity.PotDecorations;
@@ -25,13 +25,13 @@ import java.util.function.Consumer;
 @Mixin(PotDecorations.class)
 public abstract class SherdsMixin {
     @Shadow
-    public abstract Optional<Item> front();
+    public abstract Optional<ItemStackTemplate> front();
     @Shadow
-    public abstract Optional<Item> left();
+    public abstract Optional<ItemStackTemplate> left();
     @Shadow
-    public abstract Optional<Item> right();
+    public abstract Optional<ItemStackTemplate> right();
     @Shadow
-    public abstract Optional<Item> back();
+    public abstract Optional<ItemStackTemplate> back();
 
     @Inject(method = "addToTooltip", at = @At("HEAD"), cancellable = true)
     private void appendTooltip(Item.TooltipContext context, Consumer<Component> consumer, TooltipFlag flag, DataComponentGetter components, CallbackInfo ci) {
@@ -47,7 +47,8 @@ public abstract class SherdsMixin {
     }
 
     @Unique
-    private static void ectolum$appendSherdTooltip(Consumer<Component> textConsumer, Optional<Item> sherdItem, boolean glowing) {
-        textConsumer.accept((new ItemStack(sherdItem.orElse(Items.BRICK), 1)).getHoverName().plainCopy().withStyle(glowing ? ChatFormatting.WHITE : ChatFormatting.GRAY));
+    private static void ectolum$appendSherdTooltip(Consumer<Component> textConsumer, Optional<ItemStackTemplate> sherdTemplate, boolean glowing) {
+        ItemStackTemplate template = sherdTemplate.orElseGet(() -> new ItemStackTemplate(Items.BRICK));
+        textConsumer.accept(template.create().getHoverName().plainCopy().withStyle(glowing ? ChatFormatting.WHITE : ChatFormatting.GRAY));
     }
 }
