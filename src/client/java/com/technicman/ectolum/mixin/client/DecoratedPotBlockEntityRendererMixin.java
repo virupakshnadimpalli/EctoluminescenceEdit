@@ -3,6 +3,7 @@ package com.technicman.ectolum.mixin.client;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.datafixers.util.Pair;
 import com.technicman.ectolum.EctoluminescenceClient;
 import com.technicman.ectolum.target_access.DecoratedPotAccess;
 import net.minecraft.client.model.geom.ModelPart;
@@ -17,13 +18,11 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.Tuple;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.DecoratedPotBlockEntity;
 import net.minecraft.world.level.block.entity.DecoratedPotPattern;
-import net.minecraft.world.level.block.entity.DecoratedPotPatterns;
 import net.minecraft.world.level.block.entity.PotDecorations;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -97,20 +96,22 @@ public abstract class DecoratedPotBlockEntityRendererMixin {
             )
     )
     private void renderSherd(SubmitNodeCollector instance, ModelPart part, PoseStack matrices, RenderType renderLayer, int light, int overlay, @org.jspecify.annotations.Nullable TextureAtlasSprite sprite, boolean sheeted, boolean hasGlint, int tintedColor, ModelFeatureRenderer.@org.jspecify.annotations.Nullable CrumblingOverlay crumblingOverlay, int i, Operation<Void> original, PoseStack m, SubmitNodeCollector queue, int l, int o, PotDecorations sherds) {
-        final Map<ModelPart, Tuple<Integer, Optional<Item>>> partToSherd = Map.of(
-                this.frontSide, new Tuple<>(DecoratedPotAccess.FRONT, sherds.front()),
-                this.backSide, new Tuple<>(DecoratedPotAccess.BACK, sherds.back()),
-                this.leftSide, new Tuple<>(DecoratedPotAccess.LEFT, sherds.left()),
-                this.rightSide, new Tuple<>(DecoratedPotAccess.RIGHT, sherds.right())
+        final Map<ModelPart, Pair<Integer, Optional<ItemStackTemplate>>> partToSherd = Map.of(
+                this.frontSide, Pair.of(DecoratedPotAccess.FRONT, sherds.front()),
+                this.backSide, Pair.of(DecoratedPotAccess.BACK, sherds.back()),
+                this.leftSide, Pair.of(DecoratedPotAccess.LEFT, sherds.left()),
+                this.rightSide, Pair.of(DecoratedPotAccess.RIGHT, sherds.right())
         );
 
         // Replace sherd if it's glowing
-        Tuple<Integer, Optional<Item>> pair = partToSherd.get(part);
+        Pair<Integer, Optional<ItemStackTemplate>> pair = partToSherd.get(part);
         if (pair != null) {
-            if (ectolum$storedPot != null && ectolum$storedPot.ectolum$getSherdGlow(pair.getA())) {
+            if (ectolum$storedPot != null && ectolum$storedPot.ectolum$getSherdGlow(pair.getFirst())) {
                 // If glowing, swap textures nad set light
                 light = EctoluminescenceClient.GLOW_STRENGTH;
-                SpriteId spriteIdentifier = pair.getB().map(DecoratedPotBlockEntityRendererMixin::ectolum$glowingPatternTextureId).orElse(null);
+                SpriteId spriteIdentifier = pair.getSecond()
+                        .map(DecoratedPotBlockEntityRendererMixin::ectolum$glowingPatternTextureId)
+                        .orElse(null);
                 if (spriteIdentifier != null) {
                     renderLayer = spriteIdentifier.renderType(RenderTypes::entitySolid);
                     sprite = sprites.get(spriteIdentifier);
@@ -121,13 +122,12 @@ public abstract class DecoratedPotBlockEntityRendererMixin {
     }
 
     @Unique
-    private static @Nullable SpriteId ectolum$glowingPatternTextureId(Item sherd) {
-        ResourceKey<DecoratedPotPattern> baseKey = DecoratedPotPatterns.getPatternFromItem(sherd);
-        if (baseKey != null) {
-            ResourceKey<DecoratedPotPattern> glowingKey = ResourceKey.create(Registries.DECORATED_POT_PATTERN, baseKey.identifier().withSuffix("_glowing"));
-            return Sheets.getDecoratedPotSprite(glowingKey);
+    private static @Nullable SpriteId ectolum$glowingPatternTextureId(ItemStackTemplate sherd) {
+        var pattern = sherd.get(DataComponents.PROVIDES_POTTERY_PATTERN);
+        if (pattern == null) {
+            return null;
         }
-        return null;
+        return Sheets.DECORATED_POT_MAPPER.apply(pattern.value().assetId().withSuffix("_glowing"));
     }
 
     @Inject(

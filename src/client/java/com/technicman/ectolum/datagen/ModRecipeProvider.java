@@ -7,12 +7,14 @@ import com.technicman.ectolum.util.ItemDyeMap;
 import com.technicman.ectolum.util.ModTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -33,8 +35,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
     }
 
     @Override
-    protected @NotNull RecipeProvider createRecipeProvider(HolderLookup.@NotNull Provider registries, @NotNull RecipeOutput exporter) {
-        return new RecipeProvider(registries, exporter) {
+    protected @NotNull RecipeProvider createRecipeProvider(
+            HolderLookup.@NotNull Provider registries,
+            BootstrapContext<Recipe<?>> recipes,
+            BootstrapContext<Advancement> advancements
+    ) {
+        return new RecipeProvider(recipes, advancements) {
             @Override
             public void buildRecipes() {
                 shaped(RecipeCategory.MISC, ModItems.GLOW_INK_TORCH_ITEM, 4)
@@ -64,7 +70,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                             .group("glowing_carpet")
                             .define('w', wool)
                             .pattern("ww")
-                            .save(exporter);
+                            .save(output);
                 }));
                 // Regular carpet from dying
                 createDyeRecipe(BlockDyeMap.CARPET, ModTags.GLOWING_WOOL_CARPET_ITEMS, RecipeCategory.MISC, "dye_glowing_wool_carpet");
@@ -82,7 +88,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                             .define('w', wool)
                             .pattern("www")
                             .pattern("ppp")
-                            .save(exporter);
+                            .save(output);
                 }));
                 // Regular bed from dying
                 createDyeRecipe(BlockDyeMap.BED, ModTags.GLOWING_BED_ITEMS, RecipeCategory.MISC, "dye_glowing_bed");
@@ -101,7 +107,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                             .pattern("www")
                             .pattern("www")
                             .pattern(" / ")
-                            .save(exporter);
+                            .save(output);
                 }));
             }
 

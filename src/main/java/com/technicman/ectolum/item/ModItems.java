@@ -98,7 +98,7 @@ public class ModItems {
         return registerBlock(block, (settings) -> settings.component(DataComponents.EQUIPPABLE, Equippable.llamaSwag(color)));
     }
     private static Item registerBed(Block block) {
-        return registerBlock(block, BedItem::new, (new Item.Properties()).stacksTo(1));
+        return registerBlock(block, BlockItem::new, (new Item.Properties()).stacksTo(1));
     }
     private static Item registerBanner(Block banner, Block wallBanner) {
         return registerBlock(banner,

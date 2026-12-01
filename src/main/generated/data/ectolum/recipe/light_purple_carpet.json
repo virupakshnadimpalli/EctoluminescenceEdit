@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "group": "light_wool_carpet",
   "ingredients": [
     "minecraft:glow_ink_sac",

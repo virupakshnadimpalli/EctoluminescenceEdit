@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:dye_glowing_white_bed"
+        "recipes": "ectolum:dye_glowing_white_bed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

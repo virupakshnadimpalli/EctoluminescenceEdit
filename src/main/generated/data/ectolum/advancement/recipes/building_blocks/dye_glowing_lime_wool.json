@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:dye_glowing_lime_wool"
+        "recipes": "ectolum:dye_glowing_lime_wool"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

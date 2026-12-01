@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:light_light_blue_wool"
+        "recipes": "ectolum:light_light_blue_wool"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

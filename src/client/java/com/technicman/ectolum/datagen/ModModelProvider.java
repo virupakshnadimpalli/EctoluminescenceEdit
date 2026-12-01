@@ -12,17 +12,13 @@ import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.renderer.blockentity.BannerRenderer;
-import net.minecraft.client.renderer.blockentity.BedRenderer;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.special.BannerSpecialRenderer;
-import net.minecraft.client.renderer.special.BedSpecialRenderer;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.properties.BedPart;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
@@ -52,11 +48,12 @@ public class ModModelProvider extends FabricModelProvider {
             registerParented(blockStateModelGenerator, ModelLocationUtils.decorateBlockModelLocation("bed"), block);
             Item item = block.asItem();
             Item parent = BlockDyeMap.BED.get(color).asItem();
-            Identifier parentModel = ModelLocationUtils.getModelLocation(parent);
-            Transformation headTransformation = BedRenderer.modelTransform(Direction.SOUTH);
-            ItemModel.Unbaked headPart = ItemModelUtils.specialModel(parentModel, headTransformation, new BedSpecialRenderer.Unbaked(color, BedPart.HEAD));
-            Transformation footTransformation = (new Transformation(new Vector3f(0.0F, 0.0F, -1.0F), null, null, null)).compose(headTransformation);
-            ItemModel.Unbaked footPart = ItemModelUtils.specialModel(parentModel, footTransformation, new BedSpecialRenderer.Unbaked(color, BedPart.FOOT));
+            String bedName = parent.builtInRegistryHolder().key().identifier().getPath();
+            ItemModel.Unbaked headPart = ItemModelUtils.plainModel(
+                    ModelLocationUtils.decorateBlockModelLocation(bedName + "_head"));
+            Transformation footTransformation = new Transformation(new Vector3f(0.0F, 0.0F, 1.0F), null, null, null);
+            ItemModel.Unbaked footPart = ItemModelUtils.plainModel(
+                    ModelLocationUtils.decorateBlockModelLocation(bedName + "_foot"), footTransformation);
             blockStateModelGenerator.itemModelOutput.accept(item, ItemModelUtils.composite(headPart, footPart));
         });
     }

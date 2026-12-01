@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:glow_ink_torch"
+        "recipes": "ectolum:glow_ink_torch"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -30,7 +30,7 @@ public class ClearItemFrameItem extends ItemFrameItem {
             Level world = context.getLevel();
             HangingEntity abstractDecorationEntity = new ClearItemFrameEntity(world, blockPos2, direction);
 
-            EntityType.createDefaultStackConfig(world, itemStack, playerEntity).accept(abstractDecorationEntity);
+            EntityType.createDefaultStackConfig(world, itemStack, playerEntity).apply(abstractDecorationEntity);
             if (abstractDecorationEntity.survives()) {
                 if (!world.isClientSide()) {
                     abstractDecorationEntity.playPlacementSound();

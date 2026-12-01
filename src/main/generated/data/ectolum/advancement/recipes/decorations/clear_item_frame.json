@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:clear_item_frame"
+        "recipes": "ectolum:clear_item_frame"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

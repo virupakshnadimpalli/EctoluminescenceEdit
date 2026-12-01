@@ -6,6 +6,7 @@ import com.technicman.ectolum.util.BlockDyeMap;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
@@ -29,7 +30,7 @@ public class ModBlocks {
                     .instabreak()
                     .lightLevel((state) -> state.getValue(BlockStateProperties.WATERLOGGED) ? 12 : 8)
                     .sound(SoundType.WOOD)
-                    .pushReaction(PushReaction.DESTROY)
+                    .pushReaction(PushReaction.POPPED)
     );
     public static final Block GLOW_INK_WALL_TORCH = register(
             "glow_ink_wall_torch",
@@ -39,7 +40,7 @@ public class ModBlocks {
                     .instabreak()
                     .lightLevel((state) -> state.getValue(BlockStateProperties.WATERLOGGED) ? 12 : 8)
                     .sound(SoundType.WOOD)
-                    .pushReaction(PushReaction.DESTROY));
+                    .pushReaction(PushReaction.POPPED));
 
     public static final Block GLOWING_WHITE_WOOL = registerGlowingWool("glowing_white_wool", DyeColor.WHITE);
     public static final Block GLOWING_LIGHT_GRAY_WOOL = registerGlowingWool("glowing_light_gray_wool", DyeColor.LIGHT_GRAY);
@@ -129,7 +130,7 @@ public class ModBlocks {
 
     private static Block registerGlowingWool(String id, DyeColor color) {
         Block block = register(id, BlockBehaviour.Properties.of()
-                .lightLevel(state -> 2).emissiveRendering(Blocks::always).mapColor(color)
+                .lightLevel(state -> 2).emissiveRendering(state -> true).mapColor(color)
                 .instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.WOOL).ignitedByLava());
         BlockDyeMap.GLOWING_WOOL.put(color, block);
         return block;
@@ -137,7 +138,7 @@ public class ModBlocks {
     private static Block registerGlowingCarpet(String id, DyeColor color) {
         Block block = register(id,
                 (settings) -> new WoolCarpetBlock(color, settings),
-                BlockBehaviour.Properties.of().mapColor(color).emissiveRendering(Blocks::always).lightLevel(state -> 2)
+                BlockBehaviour.Properties.of().mapColor(color).emissiveRendering(state -> true).lightLevel(state -> 2)
                         .strength(0.1F).sound(SoundType.WOOL).ignitedByLava());
         BlockDyeMap.GLOWING_CARPET.put(color, block);
         return block;
@@ -148,8 +149,8 @@ public class ModBlocks {
                 BlockBehaviour.Properties.of()
                         .mapColor((state) ->
                                 state.getValue(BedBlock.PART) == BedPart.FOOT ? color.getMapColor() : MapColor.WOOL
-                        ).emissiveRendering(Blocks::always).lightLevel(state -> 2).sound(SoundType.WOOD)
-                        .strength(0.2F).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY));
+                        ).emissiveRendering(state -> true).lightLevel(state -> 2).sound(SoundType.WOOD)
+                        .strength(0.2F).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED));
         BlockDyeMap.GLOWING_BED.put(color, block);
         return block;
     }
@@ -157,7 +158,7 @@ public class ModBlocks {
         Block block = register(id,
                 (settings) -> new BannerBlock(color, settings),
                 BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS)
-                        .emissiveRendering(Blocks::always).lightLevel(state -> 2)
+                        .emissiveRendering(state -> true).lightLevel(state -> 2)
                         .noCollision().strength(1.0F).sound(SoundType.WOOD).ignitedByLava());
         BlockDyeMap.GLOWING_BANNER.put(color, block);
         return block;
@@ -167,7 +168,7 @@ public class ModBlocks {
             Block block = register(id,
                     (settings) -> new WallBannerBlock(banner.getColor(), settings),
                     copyLootTable(baseBanner, true).mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS)
-                            .emissiveRendering(Blocks::always).lightLevel(state -> 2)
+                            .emissiveRendering(state -> true).lightLevel(state -> 2)
                             .noCollision().strength(1.0F).sound(SoundType.WOOD).ignitedByLava());
             BlockDyeMap.GLOWING_WALL_BANNER.put(banner.getColor(), block);
             return block;
@@ -201,8 +202,11 @@ public class ModBlocks {
 
     public static void onInitialize() {
         //Ectoluminescence.LOGGER.info("Registering blocks for " + Ectoluminescence.MOD_ID);
-        BlockEntityType.BANNER.validBlocks = Sets.union(BlockEntityType.BANNER.validBlocks,
+        BlockEntityType<?> bannerType = BuiltInRegistries.BLOCK_ENTITY_TYPE.stream()
+                .filter(type -> type.isValid(Blocks.BANNER.pick(DyeColor.WHITE).defaultBlockState()))
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("Missing banner block entity type"));
+        bannerType.validBlocks = Sets.union(bannerType.validBlocks,
                 Sets.union(new HashSet<>(BlockDyeMap.GLOWING_BANNER.values()), new HashSet<>(BlockDyeMap.GLOWING_WALL_BANNER.values())));
-        BlockEntityType.BED.validBlocks = Sets.union(BlockEntityType.BED.validBlocks, new HashSet<>(BlockDyeMap.GLOWING_BED.values()));
     }
 }

@@ -6,7 +6,7 @@ import com.technicman.ectolum.target_access.BannerAccess;
 import com.technicman.ectolum.target_access.DecoratedPotAccess;
 import com.technicman.ectolum.target_access.SignAccess;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;

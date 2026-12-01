@@ -17,10 +17,13 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.@NotNull Provider registries) {
-        valueLookupBuilder(ModTags.GLOWING_WOOL).addAll(BlockDyeMap.GLOWING_WOOL.values());
-        valueLookupBuilder(ModTags.GLOWING_WOOL_CARPETS).addAll(BlockDyeMap.GLOWING_CARPET.values());
-        valueLookupBuilder(ModTags.GLOWING_BEDS).addAll(BlockDyeMap.GLOWING_BED.values());
-        valueLookupBuilder(ModTags.GLOWING_BANNERS).addAll(BlockDyeMap.GLOWING_BANNER.values()).addAll(BlockDyeMap.GLOWING_WALL_BANNER.values());
-        valueLookupBuilder(ModTags.GLOWING_WALL_BANNERS).addAll(BlockDyeMap.GLOWING_WALL_BANNER.values());
+        builder(ModTags.GLOWING_WOOL).addAll(BlockDyeMap.GLOWING_WOOL.values().stream().map(block -> block.builtInRegistryHolder().key()));
+        builder(ModTags.GLOWING_WOOL_CARPETS).addAll(BlockDyeMap.GLOWING_CARPET.values().stream().map(block -> block.builtInRegistryHolder().key()));
+        builder(ModTags.GLOWING_BEDS).addAll(BlockDyeMap.GLOWING_BED.values().stream().map(block -> block.builtInRegistryHolder().key()));
+        builder(ModTags.GLOWING_BANNERS)
+                .addAll(BlockDyeMap.GLOWING_BANNER.values().stream().map(block -> block.builtInRegistryHolder().key()))
+                .addAll(BlockDyeMap.GLOWING_WALL_BANNER.values().stream().map(block -> block.builtInRegistryHolder().key()));
+        builder(ModTags.GLOWING_WALL_BANNERS)
+                .addAll(BlockDyeMap.GLOWING_WALL_BANNER.values().stream().map(block -> block.builtInRegistryHolder().key()));
     }
 }

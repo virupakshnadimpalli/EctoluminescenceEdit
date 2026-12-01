@@ -1,7 +1,7 @@
 package com.technicman.ectolum.mixin;
 
 import com.technicman.ectolum.target_access.SheepAccess;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;

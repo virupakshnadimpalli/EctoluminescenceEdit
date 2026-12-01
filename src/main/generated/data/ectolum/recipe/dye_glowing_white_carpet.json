@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "group": "dye_glowing_wool_carpet",
   "ingredients": [
     "minecraft:white_dye",

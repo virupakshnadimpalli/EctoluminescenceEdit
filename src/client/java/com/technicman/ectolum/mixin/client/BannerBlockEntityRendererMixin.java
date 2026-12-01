@@ -8,6 +8,7 @@ import com.technicman.ectolum.component.BannerEffects;
 import com.technicman.ectolum.target_access.BannerAccess;
 import com.technicman.ectolum.util.MixinGlobals;
 import net.minecraft.client.model.Model;
+import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BannerRenderer;
 import net.minecraft.client.renderer.blockentity.state.BannerRenderState;
@@ -64,13 +65,13 @@ public class BannerBlockEntityRendererMixin {
             method = "submitBanner",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;IIILnet/minecraft/client/resources/model/sprite/SpriteId;Lnet/minecraft/client/resources/model/sprite/SpriteGetter;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V"
+                    target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;IIILnet/minecraft/client/resources/model/sprite/SpriteId;Lnet/minecraft/client/resources/model/sprite/SpriteGetter;I)V"
             )
     )
-    private static void renderBaseBlock(SubmitNodeCollector instance, Model<Unit> model, Object o, PoseStack poseStack, int i, int j, int k, SpriteId spriteId, SpriteGetter spriteGetter, int i1, ModelFeatureRenderer.CrumblingOverlay crumblingOverlay, Operation<Void> original) {
+    private static void renderBaseBlock(SubmitNodeCollector instance, Model<Unit> model, Object o, PoseStack poseStack, int i, int j, int k, SpriteId spriteId, SpriteGetter spriteGetter, int i1, Operation<Void> original) {
         if (!MixinGlobals.storedBannerEffects.isBackgroundHidden()) {
             // If not, just render banner base like normal
-            original.call(instance, model, o, poseStack, i, j, k, spriteId, spriteGetter, i1, crumblingOverlay);
+            original.call(instance, model, o, poseStack, i, j, k, spriteId, spriteGetter, i1);
         }
     }
 
@@ -78,13 +79,13 @@ public class BannerBlockEntityRendererMixin {
             method = "submitPatterns",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/blockentity/BannerRenderer;submitPatternLayer(Lnet/minecraft/client/resources/model/sprite/SpriteGetter;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IILnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/client/resources/model/sprite/SpriteId;Lnet/minecraft/world/item/DyeColor;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
+                    target = "Lnet/minecraft/client/renderer/blockentity/BannerRenderer;submitPatternLayer(Lnet/minecraft/client/resources/model/sprite/SpriteGetter;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;IILnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/client/resources/model/sprite/SpriteId;Lnet/minecraft/world/item/DyeColor;)V",
                     ordinal = 0
             )
     )
-    private static void renderBaseFlagPattern(SpriteGetter sprites, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, int overlayCoords, Model<Unit> model, Object state, SpriteId sprite, DyeColor color, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress, Operation<Void> original) {
+    private static void renderBaseFlagPattern(SpriteGetter sprites, PoseStack poseStack, OrderedSubmitNodeCollector collector, int lightCoords, int overlayCoords, Model<Unit> model, Object state, SpriteId sprite, DyeColor color, Operation<Void> original) {
         if (!MixinGlobals.storedBannerEffects.isBackgroundHidden()) {
-            original.call(sprites, poseStack, submitNodeCollector, lightCoords, overlayCoords, model, state, sprite, color, breakProgress);
+            original.call(sprites, poseStack, collector, lightCoords, overlayCoords, model, state, sprite, color);
         }
     }
 
@@ -92,13 +93,13 @@ public class BannerBlockEntityRendererMixin {
             method = "submitPatterns",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/blockentity/BannerRenderer;submitPatternLayer(Lnet/minecraft/client/resources/model/sprite/SpriteGetter;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IILnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/client/resources/model/sprite/SpriteId;Lnet/minecraft/world/item/DyeColor;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
+                    target = "Lnet/minecraft/client/renderer/blockentity/BannerRenderer;submitPatternLayer(Lnet/minecraft/client/resources/model/sprite/SpriteGetter;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;IILnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/client/resources/model/sprite/SpriteId;Lnet/minecraft/world/item/DyeColor;)V",
                     ordinal = 1
             )
     )
-    private static void renderBasePattern(SpriteGetter sprites, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, int overlayCoords, Model<Unit> model, Object state, SpriteId sprite, DyeColor color, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress, Operation<Void> original) {
+    private static void renderBasePattern(SpriteGetter sprites, PoseStack poseStack, OrderedSubmitNodeCollector collector, int lightCoords, int overlayCoords, Model<Unit> model, Object state, SpriteId sprite, DyeColor color, Operation<Void> original) {
         lightCoords = MixinGlobals.storedBannerEffects.isGlowing() ? EctoluminescenceClient.GLOW_STRENGTH : lightCoords;
-        original.call(sprites, poseStack, submitNodeCollector, lightCoords, overlayCoords, model, state, sprite, color, breakProgress);
+        original.call(sprites, poseStack, collector, lightCoords, overlayCoords, model, state, sprite, color);
     }
 
     @ModifyArg(
@@ -110,6 +111,6 @@ public class BannerBlockEntityRendererMixin {
     )
     private static Function<Identifier, RenderType> changeRenderLayer(Function<Identifier, RenderType> layerFactory) {
         // To prevent pattern from displaying clouds behind it etc
-        return RenderTypes::entityTranslucentCullItemTarget;
+        return RenderTypes::entityTranslucentCull;
     }
 }

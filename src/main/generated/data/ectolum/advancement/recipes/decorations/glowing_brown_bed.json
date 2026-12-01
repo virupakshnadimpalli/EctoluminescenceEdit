@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:glowing_brown_bed"
+        "recipes": "ectolum:glowing_brown_bed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:glowing_lime_bed"
+        "recipes": "ectolum:glowing_lime_bed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

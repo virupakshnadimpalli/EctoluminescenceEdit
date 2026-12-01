@@ -5,11 +5,12 @@ import com.google.common.collect.HashBiMap;
 import com.technicman.ectolum.component.ModComponents;
 import com.technicman.ectolum.util.BlockDyeMap;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
-import net.minecraft.advancements.criterion.DataComponentMatchers;
-import net.minecraft.advancements.criterion.EnchantmentPredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.ItemPredicate;
-import net.minecraft.advancements.criterion.MinMaxBounds.Ints;
+import net.minecraft.advancements.predicates.DataComponentMatchers;
+import net.minecraft.advancements.predicates.EnchantmentPredicate;
+import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.advancements.predicates.MinMaxBounds.Ints;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.predicates.entity.EntitySubPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.predicates.EnchantmentsPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,6 +19,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.AbstractBannerBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -32,7 +34,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -51,10 +53,12 @@ public class ModLootTableModifiers  {
     public static void onInitialize() {
         // Modify banner loot tables, to drop with effects
         ResourceKey<LootTable> potLoot = Blocks.DECORATED_POT.getLootTable().orElse(null);
-        BiMap<ResourceKey<LootTable>, DyeColor> sheepDyeColorFromDrops =
-                HashBiMap.create(BuiltInLootTables.SHEEP_BY_DYE).inverse();
-        BiMap<ResourceKey<LootTable>, DyeColor> sheepDyeColorFromShearing =
-                HashBiMap.create(BuiltInLootTables.SHEAR_SHEEP_BY_DYE).inverse();
+        BiMap<ResourceKey<LootTable>, DyeColor> sheepDyeColorFromDrops = HashBiMap.create();
+        BiMap<ResourceKey<LootTable>, DyeColor> sheepDyeColorFromShearing = HashBiMap.create();
+        ColorCollection.zipApply(ColorCollection.VALUES, BuiltInLootTables.SHEEP,
+                (color, lootTable) -> sheepDyeColorFromDrops.put(lootTable, color));
+        ColorCollection.zipApply(ColorCollection.VALUES, BuiltInLootTables.SHEAR_DYED_SHEEP,
+                (color, lootTable) -> sheepDyeColorFromShearing.put(lootTable, color));
 
         LootTableEvents.MODIFY.register((registryKey, tableBuilder, source, registries) -> {
             // Let's only modify built-in loot tables and leave data pack loot tables untouched by checking the source.
@@ -99,7 +103,7 @@ public class ModLootTableModifiers  {
                             poolBuilder.when(sheepGlowing(false)));
                     tableBuilder.withPool(LootPool.lootPool()
                             .add(LootItem.lootTableItem(BlockDyeMap.GLOWING_WOOL.get(color)))
-                            .setRolls(UniformGenerator.between(1, 3))
+                            .setRolls(ContextIntProviders.between(1, 3))
                             .when(sheepGlowing(true)));
                 }
             }
@@ -110,7 +114,7 @@ public class ModLootTableModifiers  {
         return LootItemEntityPropertyCondition.hasProperties(
                         LootContext.EntityTarget.THIS,
                         EntityPredicate.Builder.entity()
-                                .subPredicate(SheepPredicate.glowing(glowing))
+                                .put(ModEntitySubPredicateTypes.SHEEP, SheepPredicate.glowing(glowing))
                                 .build()
                 )
                 .build();

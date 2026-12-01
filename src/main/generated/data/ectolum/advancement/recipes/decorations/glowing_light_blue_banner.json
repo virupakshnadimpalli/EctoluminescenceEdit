@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:glowing_light_blue_banner"
+        "recipes": "ectolum:glowing_light_blue_banner"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

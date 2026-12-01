@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:glowing_magenta_carpet"
+        "recipes": "ectolum:glowing_magenta_carpet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

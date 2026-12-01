@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:light_lime_carpet"
+        "recipes": "ectolum:light_lime_carpet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:dye_glowing_orange_carpet"
+        "recipes": "ectolum:dye_glowing_orange_carpet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

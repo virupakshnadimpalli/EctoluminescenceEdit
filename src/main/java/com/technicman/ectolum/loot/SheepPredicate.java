@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.technicman.ectolum.target_access.SheepAccess;
-import net.minecraft.advancements.criterion.EntitySubPredicate;
+import net.minecraft.advancements.predicates.entity.EntitySubPredicate;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.sheep.Sheep;
@@ -19,11 +19,6 @@ public record SheepPredicate(Optional<Boolean> sheared, Optional<Boolean> glowin
                     Codec.BOOL.optionalFieldOf("sheared").forGetter(SheepPredicate::sheared),
                     Codec.BOOL.optionalFieldOf("glowing").forGetter(SheepPredicate::glowing)
                     ).apply(instance, SheepPredicate::new));
-
-    @Override
-    public MapCodec<SheepPredicate> codec() {
-        return CODEC;
-    }
 
     @Override
     public boolean matches(Entity entity, ServerLevel world, @Nullable Vec3 pos) {

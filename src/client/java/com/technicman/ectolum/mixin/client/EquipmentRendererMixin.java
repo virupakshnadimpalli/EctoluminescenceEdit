@@ -10,14 +10,14 @@ import com.technicman.ectolum.component.ModComponents;
 import com.technicman.ectolum.util.EchoingKeyframe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.Model;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.client.resources.model.EquipmentAssetManager;
+import net.minecraft.client.resources.palette.PalettedTextureManager;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -43,10 +43,11 @@ import java.util.function.Function;
 public class EquipmentRendererMixin {
     @Final
     @Shadow
-    private Function<EquipmentLayerRenderer.TrimSpriteKey, TextureAtlasSprite> trimSpriteLookup;
+    private Function<EquipmentLayerRenderer.TrimTextureKey, PalettedTextureManager.Handle> trimTextureLookup;
 
-    @Unique
-    private static final RenderType ECHOING_TRIMS_RENDER_LAYER = RenderTypes.armorTranslucent(Sheets.ARMOR_TRIMS_SHEET);
+    @Final
+    @Shadow
+    private EquipmentAssetManager equipmentAssets;
 
     @Inject(
             method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V",
@@ -59,18 +60,21 @@ public class EquipmentRendererMixin {
             // Trim rendering function
             Function3<EchoingKeyframe, Float, Integer, Void> renderTrim = (keyframe, alphaBlend, o) -> {
                 if (keyframe.hidden()) return null;
-                TextureAtlasSprite sprite = trimSpriteLookup.apply(new EquipmentLayerRenderer.TrimSpriteKey(keyframe.toTrim(armorTrim), layerType, equipmentAssetId));
+                PalettedTextureManager.Handle texture = trimTextureLookup.apply(
+                        new EquipmentLayerRenderer.TrimTextureKey(
+                                keyframe.toTrim(armorTrim),
+                                layerType,
+                                equipmentAssets.get(equipmentAssetId)));
                 submitNodeCollector.order(o).submitModel(
                         model,
                         state,
                         poseStack,
-                        ECHOING_TRIMS_RENDER_LAYER,
+                        RenderTypes.entityTranslucent(texture.textureLocation()),
                         keyframe.glowing() ? EctoluminescenceClient.GLOW_STRENGTH : lightCoords,
                         OverlayTexture.NO_OVERLAY,
                         ARGB.multiplyAlpha(0xFFFFFFFF, alphaBlend),
-                        sprite,
-                        outlineColor,
-                        null
+                        texture,
+                        o
                 );
                 return null;
             };

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "glowing_bed",
   "key": {
     "p": "#minecraft:planks",

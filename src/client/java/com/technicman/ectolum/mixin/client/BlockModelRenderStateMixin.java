@@ -23,7 +23,7 @@ public class BlockModelRenderStateMixin {
             // Just in case sth other than item frame uses this method
             MixinGlobals.storedClearFlag = false;
 
-            return RenderTypes.armorTranslucent(texture);
+            return RenderTypes.entityTranslucent(texture);
         }
         return original.call(texture);
     }

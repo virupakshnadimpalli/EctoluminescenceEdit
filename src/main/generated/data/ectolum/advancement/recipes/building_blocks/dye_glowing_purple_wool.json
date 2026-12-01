@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:dye_glowing_purple_wool"
+        "recipes": "ectolum:dye_glowing_purple_wool"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
