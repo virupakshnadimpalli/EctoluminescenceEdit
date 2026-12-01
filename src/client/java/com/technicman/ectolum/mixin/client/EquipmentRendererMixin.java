@@ -10,8 +10,11 @@ import com.technicman.ectolum.component.ModComponents;
 import com.technicman.ectolum.util.EchoingKeyframe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.Model;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
+import net.minecraft.client.renderer.rendertype.LayeringTransform;
+import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -37,10 +40,15 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Map;
 import java.util.function.Function;
 
 @Mixin(EquipmentLayerRenderer.class)
 public class EquipmentRendererMixin {
+    @Unique
+    private static final Map<Identifier, RenderType> ECTOLUM$TRANSLUCENT_TRIM_TYPES = new ConcurrentHashMap<>();
+
     @Final
     @Shadow
     private Function<EquipmentLayerRenderer.TrimTextureKey, PalettedTextureManager.Handle> trimTextureLookup;
@@ -74,7 +82,7 @@ public class EquipmentRendererMixin {
                         state,
                         poseStack,
                         animate
-                                ? RenderTypes.entityTranslucent(texture.textureLocation())
+                                ? ectolum$translucentArmorTrim(texture.textureLocation())
                                 : RenderTypes.armorTrim(texture.textureLocation(), renderedTrim.pattern().value().decal()),
                         keyframe.glowing() ? EctoluminescenceClient.GLOW_STRENGTH : lightCoords,
                         OverlayTexture.NO_OVERLAY,
@@ -105,5 +113,21 @@ public class EquipmentRendererMixin {
             renderTrim.apply(EchoingKeyframe.of(armorTrim), 1.0f, nextOrder++);
         }
         ci.cancel();
+    }
+
+    @Unique
+    private static RenderType ectolum$translucentArmorTrim(Identifier texture) {
+        return ECTOLUM$TRANSLUCENT_TRIM_TYPES.computeIfAbsent(texture, id -> {
+            RenderSetup.RenderSetupBuilder setup = RenderSetup.builder(RenderPipelines.ENTITY_TRANSLUCENT)
+                    .setOitPipelines(RenderPipelines.OIT_ENTITY)
+                    .withTexture("Sampler0", id)
+                    .useLightmap()
+                    .useOverlay()
+                    .affectsCrumbling()
+                    .sortOnUpload()
+                    .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
+                    .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE);
+            return RenderType.create("ectolum_armor_trim_translucent", setup.createRenderSetup());
+        });
     }
 }
