@@ -57,6 +57,9 @@ public class EquipmentRendererMixin {
     private <S> void render(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> equipmentAssetId, Model<? super S> model, S state, ItemStack itemStack, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, @Nullable Identifier playerTextureOverride, int outlineColor, int order, CallbackInfo ci, @Local(name = "nextOrder") int nextOrder) {
         ArmorTrim armorTrim = itemStack.get(DataComponents.TRIM);
         if (armorTrim != null) {
+            EchoingEffects echoingEffects = itemStack.get(ModComponents.ECHOING_EFFECTS);
+            boolean animate = echoingEffects != null && !echoingEffects.layers().isEmpty();
+
             // Trim rendering function
             Function3<EchoingKeyframe, Float, Integer, Void> renderTrim = (keyframe, alphaBlend, o) -> {
                 if (keyframe.hidden()) return null;
@@ -70,35 +73,34 @@ public class EquipmentRendererMixin {
                         model,
                         state,
                         poseStack,
-                        RenderTypes.armorTrim(texture.textureLocation(), renderedTrim.pattern().value().decal()),
+                        animate
+                                ? RenderTypes.entityTranslucent(texture.textureLocation())
+                                : RenderTypes.armorTrim(texture.textureLocation(), renderedTrim.pattern().value().decal()),
                         keyframe.glowing() ? EctoluminescenceClient.GLOW_STRENGTH : lightCoords,
                         OverlayTexture.NO_OVERLAY,
                         ARGB.multiplyAlpha(0xFFFFFFFF, alphaBlend),
                         texture,
-                        o
+                        outlineColor
                 );
                 return null;
             };
 
             // Find the keyframes, and smooth transition between them
             Level world = Minecraft.getInstance().level;
-            if (world != null) {
-                EchoingEffects echoingEffects = itemStack.get(ModComponents.ECHOING_EFFECTS);
-                if (echoingEffects != null && !echoingEffects.layers().isEmpty()) {
-                    long time = world.getGameTime();
-                    float t = Math.floorMod(time, 10L) * 0.1f;
-                    float w = (Mth.cos(Mth.PI * t) + 1) * 0.5f;
+            if (world != null && animate) {
+                long time = world.getGameTime();
+                float t = Math.floorMod(time, 10L) * 0.1f;
+                float w = (Mth.cos(Mth.PI * t) + 1) * 0.5f;
 
-                    Pair<EchoingKeyframe, EchoingKeyframe> pair = EchoingKeyframe.buildKeyFrames(itemStack, Math.floorDiv(time, 10L));
-                    if (pair.getSecond().hidden()) {
-                        renderTrim.apply(pair.getFirst(), w, nextOrder++);
-                    } else {
-                        renderTrim.apply(pair.getFirst(), 1.0f, nextOrder++);
-                        renderTrim.apply(pair.getSecond(), 1.0f - w, nextOrder++);
-                    }
-                    ci.cancel();
-                    return;
+                Pair<EchoingKeyframe, EchoingKeyframe> pair = EchoingKeyframe.buildKeyFrames(itemStack, Math.floorDiv(time, 10L));
+                if (pair.getSecond().hidden()) {
+                    renderTrim.apply(pair.getFirst(), w, nextOrder++);
+                } else {
+                    renderTrim.apply(pair.getFirst(), 1.0f, nextOrder++);
+                    renderTrim.apply(pair.getSecond(), 1.0f - w, nextOrder++);
                 }
+                ci.cancel();
+                return;
             }
             renderTrim.apply(EchoingKeyframe.of(armorTrim), 1.0f, nextOrder++);
         }
