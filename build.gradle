@@ -60,7 +60,7 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-
+	implementation "maven.modrinth:yBW8D80W:rylKnJ4M" 
 	// compile against the JEI API but do not include it at runtime
 	compileOnlyApi("mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}")
 	compileOnly("net.mezzdev.config:mezz_config-${minecraft_version}-config-api:${mezz_config_version}")
