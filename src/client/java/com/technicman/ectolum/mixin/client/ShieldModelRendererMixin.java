@@ -9,7 +9,6 @@ import com.technicman.ectolum.util.MixinGlobals;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.special.ShieldSpecialRenderer;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
@@ -25,15 +24,15 @@ public class ShieldModelRendererMixin {
             method = "submit(Lnet/minecraft/core/component/DataComponentMap;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IIZI)V",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;IIILnet/minecraft/client/resources/model/sprite/SpriteId;Lnet/minecraft/client/resources/model/sprite/SpriteGetter;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
+                    target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;IIILnet/minecraft/client/resources/model/sprite/SpriteId;Lnet/minecraft/client/resources/model/sprite/SpriteGetter;I)V",
                     ordinal = 0
             )
     )
-    private void withEffects(SubmitNodeCollector instance, Model<Unit> model, Object o, PoseStack poseStack, int i, int j, int k, SpriteId spriteId, SpriteGetter spriteGetter, int i1, ModelFeatureRenderer.CrumblingOverlay crumblingOverlay, Operation<Void> original, final @Nullable DataComponentMap components) {
+    private void withEffects(SubmitNodeCollector instance, Model<Unit> model, Object o, PoseStack poseStack, int i, int j, int k, SpriteId spriteId, SpriteGetter spriteGetter, int i1, Operation<Void> original, final @Nullable DataComponentMap components) {
         MixinGlobals.storedBannerEffects = components != null ? components.getOrDefault(ModComponents.BANNER_EFFECTS, BannerEffects.EMPTY) : BannerEffects.EMPTY;
         if (MixinGlobals.storedBannerEffects.isBackgroundHidden()) spriteId = Sheets.SHIELD_BASE_NO_PATTERN;
 
-        original.call(instance, model, o, poseStack, i, j, k, spriteId, spriteGetter, i1, crumblingOverlay);
+        original.call(instance, model, o, poseStack, i, j, k, spriteId, spriteGetter, i1);
 
         MixinGlobals.storedBannerEffects = BannerEffects.EMPTY;
     }

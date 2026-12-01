@@ -4,27 +4,28 @@
     "make_decorated_pot_glow": {
       "trigger": "minecraft:item_used_on_block",
       "conditions": {
-        "location": [
-          {
-            "condition": "minecraft:location_check",
-            "predicate": {
-              "block": {
-                "blocks": [
-                  "minecraft:decorated_pot"
-                ],
-                "components": {"ectolum:sherd_glow_overrides": [true, true, true, true]}
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "block": {
+                  "blocks": "minecraft:decorated_pot",
+                  "components": {
+                    "ectolum:sherd_glow_overrides": [true, true, true, true]
+                  }
+                }
+              }
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": "minecraft:glow_ink_sac"
               }
             }
-          },
-          {
-            "condition": "minecraft:match_tool",
-            "predicate": {
-              "items": [
-                "minecraft:glow_ink_sac"
-              ]
-            }
-          }
-        ]
+          ]
+        }
       }
     }
   },
@@ -38,14 +39,14 @@
     "icon": {
       "id": "minecraft:decorated_pot",
       "components": {
-        "minecraft:pot_decorations": [
-          "minecraft:brick",
-          "minecraft:heart_pottery_sherd",
-          "minecraft:brick",
-          "minecraft:explorer_pottery_sherd"
-        ]
-      },
-      "ectolum:sherd_glow_overrides": [1,1,1,1]
+        "minecraft:pot_decorations": {
+          "back": {"id": "minecraft:brick"},
+          "left": {"id": "minecraft:heart_pottery_sherd"},
+          "right": {"id": "minecraft:brick"},
+          "front": {"id": "minecraft:explorer_pottery_sherd"}
+        },
+        "ectolum:sherd_glow_overrides": [true, true, true, true]
+      }
     },
     "show_toast": true,
     "title": {

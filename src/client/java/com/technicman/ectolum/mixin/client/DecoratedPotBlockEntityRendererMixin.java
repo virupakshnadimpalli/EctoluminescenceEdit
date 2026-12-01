@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.texture.UvMapping;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.component.DataComponents;
@@ -86,7 +86,7 @@ public abstract class DecoratedPotBlockEntityRendererMixin {
             method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IILnet/minecraft/world/level/block/entity/PotDecorations;I)V",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModelPart(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ZZILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;I)V"
+                    target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModelPart(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/UvMapping;II)V"
             ),
             slice = @Slice(
                     from = @At(
@@ -95,7 +95,7 @@ public abstract class DecoratedPotBlockEntityRendererMixin {
                     )
             )
     )
-    private void renderSherd(SubmitNodeCollector instance, ModelPart part, PoseStack matrices, RenderType renderLayer, int light, int overlay, @org.jspecify.annotations.Nullable TextureAtlasSprite sprite, boolean sheeted, boolean hasGlint, int tintedColor, ModelFeatureRenderer.@org.jspecify.annotations.Nullable CrumblingOverlay crumblingOverlay, int i, Operation<Void> original, PoseStack m, SubmitNodeCollector queue, int l, int o, PotDecorations sherds) {
+    private void renderSherd(SubmitNodeCollector instance, ModelPart part, PoseStack matrices, RenderType renderLayer, int light, int overlay, UvMapping uvMapping, int tintedColor, int order, Operation<Void> original, PoseStack m, SubmitNodeCollector queue, int l, int o, PotDecorations sherds) {
         final Map<ModelPart, Pair<Integer, Optional<ItemStackTemplate>>> partToSherd = Map.of(
                 this.frontSide, Pair.of(DecoratedPotAccess.FRONT, sherds.front()),
                 this.backSide, Pair.of(DecoratedPotAccess.BACK, sherds.back()),
@@ -114,11 +114,11 @@ public abstract class DecoratedPotBlockEntityRendererMixin {
                         .orElse(null);
                 if (spriteIdentifier != null) {
                     renderLayer = spriteIdentifier.renderType(RenderTypes::entitySolid);
-                    sprite = sprites.get(spriteIdentifier);
+                    uvMapping = sprites.get(spriteIdentifier);
                 }
             }
         }
-        original.call(instance, part, matrices, renderLayer, light, overlay, sprite, sheeted, hasGlint, tintedColor, crumblingOverlay, i);
+        original.call(instance, part, matrices, renderLayer, light, overlay, uvMapping, tintedColor, order);
     }
 
     @Unique

@@ -3,7 +3,7 @@
   "criteria": {
     "make_echoing_trim_material": {
       "conditions": {
-        "recipe_id": "ectolum:echoing_pigment_smithing"
+        "recipes": "ectolum:echoing_pigment_smithing"
       },
       "trigger": "minecraft:recipe_crafted"
     }

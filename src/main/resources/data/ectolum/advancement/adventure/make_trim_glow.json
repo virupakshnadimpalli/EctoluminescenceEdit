@@ -3,7 +3,7 @@
   "criteria": {
     "make_trim_glow": {
       "conditions": {
-        "recipe_id": "ectolum:glowing_smithing"
+        "recipes": "ectolum:glowing_smithing"
       },
       "trigger": "minecraft:recipe_crafted"
     }

@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:echoing_twinkle_smithing"
+        "recipes": "ectolum:echoing_twinkle_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

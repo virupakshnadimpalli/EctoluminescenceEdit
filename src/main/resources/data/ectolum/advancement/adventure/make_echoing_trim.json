@@ -3,13 +3,13 @@
   "criteria": {
     "make_it_fade": {
       "conditions": {
-        "recipe_id": "ectolum:echoing_fade_smithing"
+        "recipes": "ectolum:echoing_fade_smithing"
       },
       "trigger": "minecraft:recipe_crafted"
     },
     "make_it_twinkle": {
       "conditions": {
-        "recipe_id": "ectolum:echoing_twinkle_smithing"
+        "recipes": "ectolum:echoing_twinkle_smithing"
       },
       "trigger": "minecraft:recipe_crafted"
     }

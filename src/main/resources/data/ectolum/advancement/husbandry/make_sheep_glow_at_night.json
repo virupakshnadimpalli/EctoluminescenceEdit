@@ -4,29 +4,25 @@
     "make_sheep_glow_at_night": {
       "trigger": "minecraft:player_interacted_with_entity",
       "conditions": {
-        "item": {
-          "items": [
-            "minecraft:glow_ink_sac"
-          ]
-        },
-        "entity": [
-          {
-            "condition": "minecraft:time_check",
-            "clock": "overworld",
-            "period": 24000,
-            "value": {
-              "min": 13670,
-              "max": 22330
-            }
-          },
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "entity_type": "minecraft:sheep"
-            }
+        "player": {
+          "type": "minecraft:time_check",
+          "clock": "overworld",
+          "period": 24000,
+          "value": {
+            "min": 13670,
+            "max": 22330
           }
-        ]
+        },
+        "item": {
+          "items": "minecraft:glow_ink_sac"
+        },
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:sheep"
+          }
+        }
       }
     }
   },

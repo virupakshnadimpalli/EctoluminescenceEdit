@@ -4,15 +4,13 @@
     "place_glow_torch_underwater": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "location": [
-          {
-            "condition": "minecraft:block_state_property",
-            "block": "ectolum:glow_ink_torch",
-            "properties": {
-              "waterlogged": "true"
-            }
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "ectolum:glow_ink_torch",
+          "state": {
+            "waterlogged": "true"
           }
-        ]
+        }
       }
     }
   },

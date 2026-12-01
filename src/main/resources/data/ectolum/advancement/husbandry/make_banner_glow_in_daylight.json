@@ -4,36 +4,37 @@
     "make_banner_glow_in_daylight": {
       "trigger": "minecraft:item_used_on_block",
       "conditions": {
-        "location": [
-          {
-            "condition": "minecraft:location_check",
-            "predicate": {
-              "block": {
-                "blocks": "#banners"
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "block": {
+                  "blocks": "#banners"
+                }
+              }
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": "minecraft:glow_ink_sac"
+              }
+            },
+            {
+              "type": "minecraft:inverted",
+              "term": {
+                "type": "minecraft:time_check",
+                "clock": "overworld",
+                "value": {
+                  "min": 12040,
+                  "max": 23961
+                },
+                "period": 24000
               }
             }
-          },
-          {
-            "condition": "minecraft:match_tool",
-            "predicate": {
-              "items": [
-                "minecraft:glow_ink_sac"
-              ]
-            }
-          },
-          {
-            "condition": "minecraft:inverted",
-            "term": {
-              "condition": "minecraft:time_check",
-              "clock": "overworld",
-              "value": {
-                "min": 12040,
-                "max": 23961
-              },
-              "period": 24000
-            }
-          }
-        ]
+          ]
+        }
       }
     }
   },
