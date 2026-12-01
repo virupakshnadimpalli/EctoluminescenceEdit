@@ -3,6 +3,7 @@ package com.technicman.ectolum.mixin.client;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.datafixers.util.Function3;
+import com.mojang.datafixers.util.Pair;
 import com.technicman.ectolum.EctoluminescenceClient;
 import com.technicman.ectolum.component.EchoingEffects;
 import com.technicman.ectolum.component.ModComponents;
@@ -22,7 +23,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Tuple;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.trim.ArmorTrim;
@@ -84,12 +84,12 @@ public class EquipmentRendererMixin {
                     float t = Math.floorMod(time, 10L) * 0.1f;
                     float w = (Mth.cos(Mth.PI * t) + 1) * 0.5f;
 
-                    Tuple<EchoingKeyframe, EchoingKeyframe> pair = EchoingKeyframe.buildKeyFrames(itemStack, Math.floorDiv(time, 10L));
-                    if (pair.getB().hidden()) {
-                        renderTrim.apply(pair.getA(), w, ++j);
+                    Pair<EchoingKeyframe, EchoingKeyframe> pair = EchoingKeyframe.buildKeyFrames(itemStack, Math.floorDiv(time, 10L));
+                    if (pair.getSecond().hidden()) {
+                        renderTrim.apply(pair.getFirst(), w, ++j);
                     } else {
-                        renderTrim.apply(pair.getA(), 1.0f, ++j);
-                        renderTrim.apply(pair.getB(), 1.0f - w, ++j);
+                        renderTrim.apply(pair.getFirst(), 1.0f, ++j);
+                        renderTrim.apply(pair.getSecond(), 1.0f - w, ++j);
                     }
                     ci.cancel();
                     return;

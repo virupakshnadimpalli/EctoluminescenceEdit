@@ -2,6 +2,7 @@ package com.technicman.ectolum.mixin.client;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.datafixers.util.Pair;
 import com.technicman.ectolum.component.ModComponents;
 import com.technicman.ectolum.mixin.client.accessor.ItemRenderStateAccessor;
 import com.technicman.ectolum.util.EchoingKeyframe;
@@ -12,7 +13,6 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Tuple;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -66,21 +66,21 @@ public class ItemModelManagerMixin {
             long worldTime = world.getGameTime();
             float t = Math.floorMod(worldTime, 10L) * 0.1f;
             long time = Math.floorDiv(worldTime, 10L);
-            Tuple<EchoingKeyframe, EchoingKeyframe> pair = EchoingKeyframe.buildKeyFrames(stack, time);
+            Pair<EchoingKeyframe, EchoingKeyframe> pair = EchoingKeyframe.buildKeyFrames(stack, time);
 
-            ectolum$applyEchoingKeyFrame(stack, pair.getA(), savedTrim);
+            ectolum$applyEchoingKeyFrame(stack, pair.getFirst(), savedTrim);
             original.call(instance, state, stack, itemModelManager, itemDisplayContext, world, heldItemContext, i);
             // Check if layers are different. If so, overlay one on top of the other
             if (
-                    pair.getA().hidden() != pair.getB().hidden() ||
-                            !pair.getA().material().equals(pair.getB().material())
+                    pair.getFirst().hidden() != pair.getSecond().hidden() ||
+                            !pair.getFirst().material().equals(pair.getSecond().material())
             ) {
                 // If the top layer is invisible, it can't be overlayed with alpha,
                 // so the bottom one's opacity should be changed
-                if (pair.getB().hidden()) {
+                if (pair.getSecond().hidden()) {
                     ectolum$setOpacity(state, (Mth.cos(Mth.PI * t) + 1) * 0.5f, true);
                 } else {
-                    ectolum$applyEchoingKeyFrame(stack, pair.getB(), savedTrim);
+                    ectolum$applyEchoingKeyFrame(stack, pair.getSecond(), savedTrim);
                     original.call(instance, state, stack, itemModelManager, itemDisplayContext, world, heldItemContext, i);
                     ectolum$setOpacity(state, (-Mth.cos(Mth.PI * t) + 1) * 0.5f, false);
                 }

@@ -1,10 +1,10 @@
 package com.technicman.ectolum.util;
 
+import com.mojang.datafixers.util.Pair;
 import com.technicman.ectolum.component.EchoingEffects;
 import com.technicman.ectolum.component.ModComponents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.util.Tuple;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.trim.ArmorTrim;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
@@ -91,7 +91,7 @@ public record EchoingKeyframe(
         return new EchoingKeyframe(DEFAULT_GLOWING, DEFAULT_HIDDEN, trim.material());
     }
 
-    public static Tuple<EchoingKeyframe, EchoingKeyframe> buildKeyFrames(ItemStack item, long time) {
+    public static Pair<EchoingKeyframe, EchoingKeyframe> buildKeyFrames(ItemStack item, long time) {
         EchoingEffects echoingEffects = item.get(ModComponents.ECHOING_EFFECTS);
         assert echoingEffects != null;
         int index = (int) (time % (echoingEffects.layers().size()));
@@ -108,7 +108,7 @@ public record EchoingKeyframe(
             second = new EchoingKeyframe(second.glowing, second.hidden, trim.material());
         }
 
-        return new Tuple<>(first, second);
+        return Pair.of(first, second);
     }
 
     public static EchoingKeyframe of(ArmorTrim armorTrim) {
