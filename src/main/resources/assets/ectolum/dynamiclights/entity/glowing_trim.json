@@ -1,0 +1,14 @@
+{
+
+    "match": {
+        "type": [
+            "minecraft:player",
+            "minecraft:zombie",
+            "minecraft:skeleton",
+            "minecraft:piglin"
+        ]
+    },
+    "luminance": {
+        "type": "ectolum:glowing_trim"
+    }
+}
