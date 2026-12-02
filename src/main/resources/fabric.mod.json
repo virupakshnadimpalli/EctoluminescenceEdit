@@ -2,13 +2,15 @@
 	"schemaVersion": 1,
 	"id": "ectolum",
 	"version": "${version}",
-	"name": "Ectoluminescence",
-	"description": "Ectolum - Adds more use cases for \"USELESS\" minecraft features such as Glow Ink Sac, Phantom Membrane or Echo Shard. The mod implements ideas proposed by Nekoma in their youtube video",
+	"name": "Ectoluminescence Upgraded",
+	"description": "A upgraded version of the original Ectoluminescence mod by Technicman, which is updated for 26.3 and adds dynamic lighting to glowing armor trims.",
 	"authors": [
-		"Technicman"
+		"Technicman",
+		"virupakshnadimpalli"
 	],
 	"contact": {
-		"sources": "https://github.com/Technicman69/Ectoluminescence",
+		"sourceOne": "https://github.com/Technicman69/Ectoluminescence",
+		"sourceTwo": "https://github.com/virupakshnadimpalli/EctoluminescenceEdit",
 		"discord": "discord.gg/7pGAsJjKPz"
 	},
 	"license": "CC0-1.0",
@@ -26,6 +28,9 @@
 		],
 		"jei_mod_plugin": [
 			"com.technicman.integration.jei.Plugin"
+		],
+		"lambdynlights:initializer": [
+			"com.technicman.ectolum.compat.EctolumDynamicLightsInitializer"
 		]
 	},
 	"mixins": [
@@ -36,6 +41,7 @@
 		}
 	],
 	"accessWidener": "ectolum.accesswidener",
+	
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",
@@ -43,6 +49,7 @@
 		"fabric-api": "*"
 	},
 	"suggests": {
-		"jei": "*"
+		"jei": "*",
+		"lambdynlights": ">=4.13.0"
 	}
 }
