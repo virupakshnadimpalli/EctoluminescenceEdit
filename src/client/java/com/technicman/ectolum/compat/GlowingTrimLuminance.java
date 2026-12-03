@@ -29,7 +29,7 @@ public record GlowingTrimLuminance(boolean invert) implements EntityLuminance {
     // Describes how to parse the JSON file.
     public static final MapCodec<GlowingTrimLuminance> CODEC = RecordCodecBuilder.mapCodec(
         instance -> instance.group(
-            Codec.BOOL.fieldOf("invert").forGetter(GlowingTrimLuminance::invert)
+            Codec.BOOL.optionalFieldOf("invert",false).forGetter(GlowingTrimLuminance::invert)
         ).apply(instance, GlowingTrimLuminance::new)
     );
 
@@ -90,7 +90,8 @@ public record GlowingTrimLuminance(boolean invert) implements EntityLuminance {
             }
         }
         
-        return cumulativeLightLevel;
+        System.out.println("This is debug message 1.");
+        return Math.min(15, cumulativeLightLevel);
         
     }
 

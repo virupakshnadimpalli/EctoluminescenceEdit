@@ -9,6 +9,7 @@
         ]
     },
     "luminance": {
-        "type": "ectolum:glowing_trim"
+        "invert": false,
+        "type": "ectolum:glowing_trim_luminance"
     }
 }
