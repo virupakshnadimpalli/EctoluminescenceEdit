@@ -23,6 +23,13 @@ classes/
 
 .settings/
 .vscode/
+!.project
+!.settings/
+!.vscode/
+!.settings/org.eclipse.buildship.core.prefs
+!.settings/
+!.vscode/
+!.settings/org.eclipse.buildship.core.prefs
 bin/
 .classpath
 .project

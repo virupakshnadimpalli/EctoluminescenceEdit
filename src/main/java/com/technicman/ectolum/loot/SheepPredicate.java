@@ -13,6 +13,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
+@SuppressWarnings("null")
 public record SheepPredicate(Optional<Boolean> sheared, Optional<Boolean> glowing) implements EntitySubPredicate {
     public static final MapCodec<SheepPredicate> CODEC = RecordCodecBuilder.mapCodec((instance) ->
             instance.group(

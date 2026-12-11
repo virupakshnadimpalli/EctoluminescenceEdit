@@ -33,6 +33,7 @@ import java.util.stream.Stream;
 import static com.technicman.ectolum.Ectoluminescence.ECHOING_LAYER_LIMIT;
 import static net.minecraft.network.chat.CommonComponents.space;
 
+@SuppressWarnings("null")
 public record EchoingEffects(List<EchoingLayer> layers) implements TooltipProvider {
     private static final Component GLOWING_BASE;
     private static final Component HIDDEN_BASE;

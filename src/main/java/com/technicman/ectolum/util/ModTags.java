@@ -6,6 +6,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
+@SuppressWarnings("null")
 public class ModTags {
     public static final TagKey<Block> GLOWING_WOOL = TagKey.create(Registries.BLOCK, Ectoluminescence.id("glowing_wool"));
     public static final TagKey<Block> GLOWING_WOOL_CARPETS = TagKey.create(Registries.BLOCK, Ectoluminescence.id("glowing_wool_carpets"));

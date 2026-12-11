@@ -21,26 +21,25 @@ import net.minecraft.world.level.material.PushReaction;
 import java.util.HashSet;
 import java.util.function.Function;
 
+@SuppressWarnings("null")
 public class ModBlocks {
     public static final Block GLOW_INK_TORCH = register(
             "glow_ink_torch",
             GlowInkTorchBlock::new,
-            BlockBehaviour.Properties.of()
+            withBlockSound(BlockBehaviour.Properties.of()
                     .noCollision()
                     .instabreak()
                     .lightLevel((state) -> state.getValue(BlockStateProperties.WATERLOGGED) ? 12 : 8)
-                    .sound(SoundType.WOOD)
-                    .pushReaction(PushReaction.POPPED)
+                    .pushReaction(PushReaction.POPPED), "wood")
     );
     public static final Block GLOW_INK_WALL_TORCH = register(
             "glow_ink_wall_torch",
             GlowInkWallTorchBlock::new,
-            copyLootTable(GLOW_INK_TORCH, true)
+            withBlockSound(copyLootTable(GLOW_INK_TORCH, true)
                     .noCollision()
                     .instabreak()
                     .lightLevel((state) -> state.getValue(BlockStateProperties.WATERLOGGED) ? 12 : 8)
-                    .sound(SoundType.WOOD)
-                    .pushReaction(PushReaction.POPPED));
+                    .pushReaction(PushReaction.POPPED), "wood"));
 
     public static final Block GLOWING_WHITE_WOOL = registerGlowingWool("glowing_white_wool", DyeColor.WHITE);
     public static final Block GLOWING_LIGHT_GRAY_WOOL = registerGlowingWool("glowing_light_gray_wool", DyeColor.LIGHT_GRAY);
@@ -129,37 +128,37 @@ public class ModBlocks {
 
 
     private static Block registerGlowingWool(String id, DyeColor color) {
-        Block block = register(id, BlockBehaviour.Properties.of()
-                .lightLevel(state -> 2).emissiveRendering(state -> true).mapColor(color)
-                .instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.WOOL).ignitedByLava());
+        Block block = register(id, withBlockSound(BlockBehaviour.Properties.of()
+                .lightLevel(state -> 2).emissiveRendering(state -> true).mapColor(dyeMapColor(color))
+                .instrument(NoteBlockInstrument.GUITAR).strength(0.8F).ignitedByLava(), "wool"));
         BlockDyeMap.GLOWING_WOOL.put(color, block);
         return block;
     }
     private static Block registerGlowingCarpet(String id, DyeColor color) {
         Block block = register(id,
                 (settings) -> new WoolCarpetBlock(color, settings),
-                BlockBehaviour.Properties.of().mapColor(color).emissiveRendering(state -> true).lightLevel(state -> 2)
-                        .strength(0.1F).sound(SoundType.WOOL).ignitedByLava());
+                withBlockSound(BlockBehaviour.Properties.of().mapColor(dyeMapColor(color)).emissiveRendering(state -> true).lightLevel(state -> 2)
+                        .strength(0.1F).ignitedByLava(), "wool"));
         BlockDyeMap.GLOWING_CARPET.put(color, block);
         return block;
     }
     private static Block registerGlowingBed(String id, DyeColor color) {
         Block block = register(id,
                 (settings) -> new BedBlock(color, settings),
-                BlockBehaviour.Properties.of()
+                withBlockSound(BlockBehaviour.Properties.of()
                         .mapColor((state) ->
-                                state.getValue(BedBlock.PART) == BedPart.FOOT ? color.getMapColor() : MapColor.WOOL
-                        ).emissiveRendering(state -> true).lightLevel(state -> 2).sound(SoundType.WOOD)
-                        .strength(0.2F).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED));
+                                state.getValue(BedBlock.PART) == BedPart.FOOT ? dyeMapColor(color) : MapColor.WOOL
+                        ).emissiveRendering(state -> true).lightLevel(state -> 2)
+                        .strength(0.2F).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED), "wood"));
         BlockDyeMap.GLOWING_BED.put(color, block);
         return block;
     }
     private static Block registerGlowingBanner(String id, DyeColor color) {
         Block block = register(id,
                 (settings) -> new BannerBlock(color, settings),
-                BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS)
+                withBlockSound(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS)
                         .emissiveRendering(state -> true).lightLevel(state -> 2)
-                        .noCollision().strength(1.0F).sound(SoundType.WOOD).ignitedByLava());
+                        .noCollision().strength(1.0F).ignitedByLava(), "wood"));
         BlockDyeMap.GLOWING_BANNER.put(color, block);
         return block;
     }
@@ -167,9 +166,9 @@ public class ModBlocks {
         if (baseBanner instanceof BannerBlock banner) {
             Block block = register(id,
                     (settings) -> new WallBannerBlock(banner.getColor(), settings),
-                    copyLootTable(baseBanner, true).mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS)
+                    withBlockSound(copyLootTable(baseBanner, true).mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS)
                             .emissiveRendering(state -> true).lightLevel(state -> 2)
-                            .noCollision().strength(1.0F).sound(SoundType.WOOD).ignitedByLava());
+                            .noCollision().strength(1.0F).ignitedByLava(), "wood"));
             BlockDyeMap.GLOWING_WALL_BANNER.put(banner.getColor(), block);
             return block;
         }
@@ -198,6 +197,46 @@ public class ModBlocks {
         }
 
         return settings;
+    }
+
+    private static BlockBehaviour.Properties withBlockSound(BlockBehaviour.Properties properties, String name) {
+        try {
+            try {
+                return (BlockBehaviour.Properties) BlockBehaviour.Properties.class
+                        .getMethod("sound", ResourceKey.class)
+                        .invoke(properties, ResourceKey.create(
+                                ResourceKey.createRegistryKey(Identifier.withDefaultNamespace("block_sound_set")),
+                                Identifier.withDefaultNamespace(name)));
+            } catch (NoSuchMethodException ignored) {
+                Class<?> soundType = Class.forName("net.minecraft.world.level.block.SoundType");
+                return (BlockBehaviour.Properties) BlockBehaviour.Properties.class
+                        .getMethod("sound", soundType)
+                        .invoke(properties, soundType.getField(name.toUpperCase()).get(null));
+            }
+        } catch (ReflectiveOperationException exception) {
+            throw new IllegalStateException("Failed to apply the " + name + " block sound", exception);
+        }
+    }
+
+    private static MapColor dyeMapColor(DyeColor color) {
+        return switch (color) {
+            case WHITE -> MapColor.WOOL;
+            case ORANGE -> MapColor.COLOR_ORANGE;
+            case MAGENTA -> MapColor.COLOR_MAGENTA;
+            case LIGHT_BLUE -> MapColor.COLOR_LIGHT_BLUE;
+            case YELLOW -> MapColor.COLOR_YELLOW;
+            case LIME -> MapColor.COLOR_LIGHT_GREEN;
+            case PINK -> MapColor.COLOR_PINK;
+            case GRAY -> MapColor.COLOR_GRAY;
+            case LIGHT_GRAY -> MapColor.COLOR_LIGHT_GRAY;
+            case CYAN -> MapColor.COLOR_CYAN;
+            case PURPLE -> MapColor.COLOR_PURPLE;
+            case BLUE -> MapColor.COLOR_BLUE;
+            case BROWN -> MapColor.COLOR_BROWN;
+            case GREEN -> MapColor.COLOR_GREEN;
+            case RED -> MapColor.COLOR_RED;
+            case BLACK -> MapColor.COLOR_BLACK;
+        };
     }
 
     public static void onInitialize() {

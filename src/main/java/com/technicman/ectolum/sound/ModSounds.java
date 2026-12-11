@@ -6,6 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
+@SuppressWarnings("null")
 public class ModSounds {
     public static final SoundEvent PHANTOM_MEMBRANE_USE = registerSoundEvent("item.phantom_membrane.use");
     public static final SoundEvent ENTITY_CLEAR_ITEM_FRAME_ADD_ITEM = registerSoundEvent("entity.clear_item_frame.add_item");

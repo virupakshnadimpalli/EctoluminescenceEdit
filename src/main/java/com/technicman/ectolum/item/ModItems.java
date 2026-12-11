@@ -19,6 +19,7 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
+@SuppressWarnings("null")
 public class ModItems {
     public static final Item GLOW_INK_TORCH_ITEM = register("glow_ink_torch",
             settings -> new StandingAndWallBlockItem(ModBlocks.GLOW_INK_TORCH, ModBlocks.GLOW_INK_WALL_TORCH, Direction.DOWN, settings));
@@ -118,7 +119,7 @@ public class ModItems {
         return registerBlock(block, itemFactory, new Item.Properties());
     }
     private static Item registerBlock(final Block block, final BiFunction<Block, Item.Properties, Item> itemFactory, final Item.Properties properties) {
-        return register(block.builtInRegistryHolder().key().identifier().getPath(),
+        return register(BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow().identifier().getPath(),
                 p -> itemFactory.apply(block, p.useBlockDescriptionPrefix().requiredFeatures(block.requiredFeatures())
         ));
     }

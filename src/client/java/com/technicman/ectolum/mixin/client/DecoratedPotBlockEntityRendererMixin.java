@@ -20,9 +20,7 @@ import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.DecoratedPotBlockEntity;
-import net.minecraft.world.level.block.entity.DecoratedPotPattern;
 import net.minecraft.world.level.block.entity.PotDecorations;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -36,6 +34,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @Mixin(DecoratedPotRenderer.class)
+@SuppressWarnings("null")
 public abstract class DecoratedPotBlockEntityRendererMixin {
     @Mutable
     @Final

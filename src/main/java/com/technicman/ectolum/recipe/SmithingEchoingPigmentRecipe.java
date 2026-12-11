@@ -10,6 +10,7 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import org.jspecify.annotations.NonNull;
 
+@SuppressWarnings("null")
 public class SmithingEchoingPigmentRecipe extends SmithingEchoingRecipe {
 
     public SmithingEchoingPigmentRecipe(Recipe.CommonInfo commonInfo, Ingredient template, Ingredient base, Ingredient addition) {

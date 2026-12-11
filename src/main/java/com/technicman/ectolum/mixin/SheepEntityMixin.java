@@ -29,6 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Sheep.class)
+@SuppressWarnings("null")
 public abstract class SheepEntityMixin extends Animal implements SheepAccess {
 
 	@Unique

@@ -11,6 +11,7 @@ import net.minecraft.network.codec.StreamCodec;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
+@SuppressWarnings("null")
 public class ModComponents {
     public static void onInitialize() {
         ItemComponentTooltipProviderRegistry.addAfter(DataComponents.BANNER_PATTERNS, BANNER_EFFECTS);

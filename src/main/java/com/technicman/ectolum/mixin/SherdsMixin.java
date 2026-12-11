@@ -23,6 +23,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 @Mixin(PotDecorations.class)
+@SuppressWarnings("null")
 public abstract class SherdsMixin {
     @Shadow
     public abstract Optional<ItemStackTemplate> front();

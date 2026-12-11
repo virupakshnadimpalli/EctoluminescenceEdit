@@ -9,6 +9,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.List;
 import java.util.Optional;
 
+@SuppressWarnings("null")
 public class SmithingGlowingRecipe extends SmithingEchoingRecipe {
 
     public SmithingGlowingRecipe(Recipe.CommonInfo commonInfo, Ingredient template, Ingredient base, Ingredient addition) {

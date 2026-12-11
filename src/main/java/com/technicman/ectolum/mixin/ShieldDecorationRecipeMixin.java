@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(ShieldDecorationRecipe.class)
+@SuppressWarnings("null")
 public class ShieldDecorationRecipeMixin {
     @Unique
     private BannerEffects ectolum$copiedEffects = null;

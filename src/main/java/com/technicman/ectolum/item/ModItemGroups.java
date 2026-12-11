@@ -26,6 +26,7 @@ import java.util.Optional;
 import static com.technicman.ectolum.item.ModItems.CLEAR_ITEM_FRAME;
 import static com.technicman.ectolum.item.ModItems.GLOW_INK_TORCH_ITEM;
 
+@SuppressWarnings("null")
 public class ModItemGroups {
     private static final Component HELMET = Component.translatable("item.ectolum.gamer_helmet").withStyle(ChatFormatting.LIGHT_PURPLE);
     private static final Component CHESTPLATE = Component.translatable("item.ectolum.gamer_chestplate").withStyle(ChatFormatting.LIGHT_PURPLE);

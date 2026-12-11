@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.renderer.blockentity.BannerRenderer;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.special.BannerSpecialRenderer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.core.Direction;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
+@SuppressWarnings("null")
 public class ModModelProvider extends FabricModelProvider {
 
     public ModModelProvider(FabricPackOutput output) {
@@ -40,25 +42,25 @@ public class ModModelProvider extends FabricModelProvider {
         BlockDyeMap.GLOWING_CARPET.forEach((color, block) ->
                 registerParentedWithItem(blockStateModelGenerator, BlockDyeMap.CARPET.get(color), block));
         BlockDyeMap.GLOWING_BANNER.forEach((color, block) -> {
-            registerParented(blockStateModelGenerator, ModelLocationUtils.decorateBlockModelLocation("banner"), block);
+            registerParented(blockStateModelGenerator, Identifier.withDefaultNamespace("block/banner"), block);
             Item item = block.asItem();
             Identifier itemModel = ModelLocationUtils.decorateItemModelLocation("template_banner");
             blockStateModelGenerator.itemModelOutput.accept(item, ItemModelUtils.specialModel(itemModel, BannerRenderer.TRANSFORMATIONS.freeTransformations(0), new BannerSpecialRenderer.Unbaked(color, BannerBlock.AttachmentType.GROUND)));
         });
         BlockDyeMap.GLOWING_WALL_BANNER.forEach((color, block) -> {
-            registerParented(blockStateModelGenerator, ModelLocationUtils.decorateBlockModelLocation("banner"), block);
+            registerParented(blockStateModelGenerator, Identifier.withDefaultNamespace("block/banner"), block);
         });
 
         BlockDyeMap.GLOWING_BED.forEach((color, block) -> {
             Item parent = BlockDyeMap.BED.get(color).asItem();
-            String bedName = parent.builtInRegistryHolder().key().identifier().getPath();
+            String bedName = BuiltInRegistries.ITEM.getResourceKey(parent).orElseThrow().identifier().getPath();
             registerBedBlockStateModels(blockStateModelGenerator, block, bedName);
             Item item = block.asItem();
             ItemModel.Unbaked headPart = ItemModelUtils.plainModel(
-                    ModelLocationUtils.decorateBlockModelLocation(bedName + "_head"));
+                    Identifier.withDefaultNamespace("block/" + bedName + "_head"));
             Transformation footTransformation = new Transformation(new Vector3f(0.0F, 0.0F, 1.0F), null, null, null);
             ItemModel.Unbaked footPart = ItemModelUtils.plainModel(
-                    ModelLocationUtils.decorateBlockModelLocation(bedName + "_foot"), footTransformation);
+                    Identifier.withDefaultNamespace("block/" + bedName + "_foot"), footTransformation);
             blockStateModelGenerator.itemModelOutput.accept(item, ItemModelUtils.composite(headPart, footPart));
         });
     }
@@ -89,7 +91,7 @@ public class ModModelProvider extends FabricModelProvider {
     }
 
     private static MultiVariant bedVariant(String modelName, Quadrant rotation) {
-        Variant variant = new Variant(ModelLocationUtils.decorateBlockModelLocation(modelName)).withYRot(rotation);
+        Variant variant = new Variant(Identifier.withDefaultNamespace("block/" + modelName)).withYRot(rotation);
         return new MultiVariant(WeightedList.of(variant));
     }
 

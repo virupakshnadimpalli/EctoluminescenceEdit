@@ -15,6 +15,7 @@ import net.minecraft.world.item.component.TooltipProvider;
 import java.util.BitSet;
 import java.util.function.Consumer;
 
+@SuppressWarnings("null")
 public class BannerEffects implements TooltipProvider {
     public static final Codec<BannerEffects> CODEC = RecordCodecBuilder.create(builder -> builder.group(
             Codec.BOOL.optionalFieldOf("glowing", false).forGetter(BannerEffects::isGlowing),

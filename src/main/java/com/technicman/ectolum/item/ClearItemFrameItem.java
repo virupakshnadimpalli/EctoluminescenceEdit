@@ -13,6 +13,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 
+@SuppressWarnings("null")
 public class ClearItemFrameItem extends ItemFrameItem {
     public ClearItemFrameItem(EntityType<? extends HangingEntity> entityType, Properties settings) {
         super(entityType, settings);

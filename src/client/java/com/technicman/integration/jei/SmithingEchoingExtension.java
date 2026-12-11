@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
 
+@SuppressWarnings("null")
 public class SmithingEchoingExtension<R extends SmithingEchoingRecipe> implements ISmithingCategoryExtension<@NotNull R> {
     private static final Random RANDOM = new Random();
 
@@ -49,6 +50,7 @@ public class SmithingEchoingExtension<R extends SmithingEchoingRecipe> implement
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public <T extends IIngredientAcceptor<@NotNull T>> void setBase(R recipe, T ingredientAcceptor) {
         ingredientAcceptor.addItemStacks(recipe.baseIngredient().items()
                 .map(ItemStack::new)

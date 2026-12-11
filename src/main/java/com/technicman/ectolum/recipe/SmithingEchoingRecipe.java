@@ -12,6 +12,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Optional;
 
+@SuppressWarnings("null")
 public abstract class SmithingEchoingRecipe extends SimpleSmithingRecipe {
     final Ingredient template;
     final Ingredient base;

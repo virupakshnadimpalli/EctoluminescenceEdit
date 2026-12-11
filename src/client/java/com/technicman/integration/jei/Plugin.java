@@ -12,6 +12,7 @@ import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 
 @JeiPlugin
+@SuppressWarnings("null")
 public class Plugin implements IModPlugin {
     private static final Identifier ID = Ectoluminescence.id("jei_plugin");
 

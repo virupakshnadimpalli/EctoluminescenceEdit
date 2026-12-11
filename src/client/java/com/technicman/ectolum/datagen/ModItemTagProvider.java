@@ -5,11 +5,12 @@ import com.technicman.ectolum.util.ModTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.core.registries.BuiltInRegistries;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
 
+@SuppressWarnings("null")
 public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
     public ModItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
@@ -18,9 +19,9 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.@NotNull Provider registries) {
-        builder(ModTags.GLOWING_WOOL_ITEMS).addAll(BlockDyeMap.GLOWING_WOOL.values().stream().map(block -> block.asItem().builtInRegistryHolder().key()));
-        builder(ModTags.GLOWING_WOOL_CARPET_ITEMS).addAll(BlockDyeMap.GLOWING_CARPET.values().stream().map(block -> block.asItem().builtInRegistryHolder().key()));
-        builder(ModTags.GLOWING_BED_ITEMS).addAll(BlockDyeMap.GLOWING_BED.values().stream().map(block -> block.asItem().builtInRegistryHolder().key()));
-        builder(ModTags.GLOWING_BANNER_ITEMS).addAll(BlockDyeMap.GLOWING_BANNER.values().stream().map(block -> block.asItem().builtInRegistryHolder().key()));
+        builder(ModTags.GLOWING_WOOL_ITEMS).addAll(BlockDyeMap.GLOWING_WOOL.values().stream().map(block -> BuiltInRegistries.ITEM.getResourceKey(block.asItem()).orElseThrow()));
+        builder(ModTags.GLOWING_WOOL_CARPET_ITEMS).addAll(BlockDyeMap.GLOWING_CARPET.values().stream().map(block -> BuiltInRegistries.ITEM.getResourceKey(block.asItem()).orElseThrow()));
+        builder(ModTags.GLOWING_BED_ITEMS).addAll(BlockDyeMap.GLOWING_BED.values().stream().map(block -> BuiltInRegistries.ITEM.getResourceKey(block.asItem()).orElseThrow()));
+        builder(ModTags.GLOWING_BANNER_ITEMS).addAll(BlockDyeMap.GLOWING_BANNER.values().stream().map(block -> BuiltInRegistries.ITEM.getResourceKey(block.asItem()).orElseThrow()));
     }
 }

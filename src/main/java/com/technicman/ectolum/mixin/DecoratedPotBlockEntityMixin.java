@@ -20,6 +20,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 @Mixin(DecoratedPotBlockEntity.class)
+@SuppressWarnings("null")
 public class DecoratedPotBlockEntityMixin implements DecoratedPotAccess {
     @Unique
     private List<Boolean> ectolum$sherdGlowOverrides = ectolum$getEmptyGlowOverrides();

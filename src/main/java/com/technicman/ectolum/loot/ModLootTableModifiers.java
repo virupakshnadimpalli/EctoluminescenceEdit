@@ -10,7 +10,6 @@ import net.minecraft.advancements.predicates.EnchantmentPredicate;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.predicates.MinMaxBounds.Ints;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
-import net.minecraft.advancements.predicates.entity.EntitySubPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.predicates.EnchantmentsPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -42,6 +41,7 @@ import java.util.stream.Collectors;
 
 import static net.minecraft.core.component.predicates.DataComponentPredicates.ENCHANTMENTS;
 
+@SuppressWarnings("null")
 public class ModLootTableModifiers  {
     private static final Set<ResourceKey<LootTable>> BANNERS_LOOT_TABLE_IDS = BuiltInRegistries.BLOCK.stream()
             .filter((block -> block instanceof AbstractBannerBlock))

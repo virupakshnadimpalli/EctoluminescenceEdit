@@ -9,6 +9,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.HashMap;
 import java.util.Map;
 
+@SuppressWarnings("null")
 public class ModModelModifier implements ModelLoadingPlugin {
     @Override
     public void initialize(@NonNull Context pluginContext) {

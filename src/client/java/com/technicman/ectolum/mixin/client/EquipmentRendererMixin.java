@@ -10,11 +10,8 @@ import com.technicman.ectolum.component.ModComponents;
 import com.technicman.ectolum.util.EchoingKeyframe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.Model;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
-import net.minecraft.client.renderer.rendertype.LayeringTransform;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -38,13 +35,14 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
 import java.util.function.Function;
 
 @Mixin(EquipmentLayerRenderer.class)
+@SuppressWarnings("null")
 public class EquipmentRendererMixin {
     @Unique
     private static final Map<Identifier, RenderType> ECTOLUM$TRANSLUCENT_TRIM_TYPES = new ConcurrentHashMap<>();
@@ -58,11 +56,11 @@ public class EquipmentRendererMixin {
     private EquipmentAssetManager equipmentAssets;
 
     @Inject(
-            method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V",
+            method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I",
             at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;trimTextureLookup:Ljava/util/function/Function;", opcode = Opcodes.GETFIELD),
             cancellable = true
     )
-    private <S> void render(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> equipmentAssetId, Model<? super S> model, S state, ItemStack itemStack, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, @Nullable Identifier playerTextureOverride, int outlineColor, int order, CallbackInfo ci, @Local(name = "nextOrder") int nextOrder) {
+    private <S> void render(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> equipmentAssetId, Model<? super S> model, S state, ItemStack itemStack, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, @Nullable Identifier playerTextureOverride, int outlineColor, int order, CallbackInfoReturnable<Integer> cir, @Local(name = "nextOrder") int nextOrder) {
         ArmorTrim armorTrim = itemStack.get(DataComponents.TRIM);
         if (armorTrim != null) {
             EchoingEffects echoingEffects = itemStack.get(ModComponents.ECHOING_EFFECTS);
@@ -107,27 +105,18 @@ public class EquipmentRendererMixin {
                     renderTrim.apply(pair.getFirst(), 1.0f, nextOrder++);
                     renderTrim.apply(pair.getSecond(), 1.0f - w, nextOrder++);
                 }
-                ci.cancel();
+                cir.setReturnValue(nextOrder);
+                cir.cancel();
                 return;
             }
             renderTrim.apply(EchoingKeyframe.of(armorTrim), 1.0f, nextOrder++);
         }
-        ci.cancel();
+        cir.setReturnValue(nextOrder);
+        cir.cancel();
     }
 
     @Unique
     private static RenderType ectolum$translucentArmorTrim(Identifier texture) {
-        return ECTOLUM$TRANSLUCENT_TRIM_TYPES.computeIfAbsent(texture, id -> {
-            RenderSetup.RenderSetupBuilder setup = RenderSetup.builder(RenderPipelines.ENTITY_TRANSLUCENT)
-                    .setOitPipelines(RenderPipelines.OIT_ENTITY)
-                    .withTexture("Sampler0", id)
-                    .useLightmap()
-                    .useOverlay()
-                    .affectsCrumbling()
-                    .sortOnUpload()
-                    .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-                    .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE);
-            return RenderType.create("ectolum_armor_trim_translucent", setup.createRenderSetup());
-        });
+        return ECTOLUM$TRANSLUCENT_TRIM_TYPES.computeIfAbsent(texture, RenderTypes::entityTranslucent);
     }
 }

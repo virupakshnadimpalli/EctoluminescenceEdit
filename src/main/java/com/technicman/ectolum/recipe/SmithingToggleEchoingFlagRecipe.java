@@ -10,6 +10,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import org.jspecify.annotations.NonNull;
 
+@SuppressWarnings("null")
 public abstract class SmithingToggleEchoingFlagRecipe extends SmithingEchoingRecipe {
 
     public SmithingToggleEchoingFlagRecipe(Recipe.CommonInfo commonInfo, Ingredient template, Ingredient base, Ingredient addition) {

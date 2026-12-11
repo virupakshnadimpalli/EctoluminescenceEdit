@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 
 import java.util.concurrent.CompletableFuture;
 
+@SuppressWarnings("null")
 public class ModLootTableProvider extends FabricBlockLootSubProvider {
 
     public ModLootTableProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {

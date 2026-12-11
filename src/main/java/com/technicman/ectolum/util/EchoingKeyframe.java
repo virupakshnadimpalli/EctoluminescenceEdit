@@ -14,6 +14,7 @@ import java.util.ListIterator;
 
 import static com.technicman.ectolum.component.EchoingEffects.EchoingLayer;
 
+@SuppressWarnings("null")
 public record EchoingKeyframe(
         boolean glowing,
         boolean hidden,

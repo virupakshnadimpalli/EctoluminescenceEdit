@@ -10,6 +10,7 @@ import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+@SuppressWarnings("null")
 public class ClearItemFrameEntity extends ItemFrame {
     public ClearItemFrameEntity(EntityType<? extends ItemFrame> entityType, Level world) {
         super(entityType, world);

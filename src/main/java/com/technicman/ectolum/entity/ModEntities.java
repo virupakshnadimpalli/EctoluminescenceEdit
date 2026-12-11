@@ -10,6 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
+@SuppressWarnings("null")
 public class ModEntities {
     public static final EntityType<ClearItemFrameEntity> CLEAR_ITEM_FRAME = registerEntity("clear_item_frame",
             EntityType.Builder.<ClearItemFrameEntity>of(ClearItemFrameEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE)

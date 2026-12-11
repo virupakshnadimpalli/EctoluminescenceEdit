@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.entity.DecoratedPotBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.gameevent.GameEvent;
 
+@SuppressWarnings("null")
 public class ModBlockUseCallbacks {
     private static int getDecoratedPotFaceIndex(Direction hitDirection, Direction sideFacing) {
         if (hitDirection.getAxis().equals(Direction.Axis.Y)) {

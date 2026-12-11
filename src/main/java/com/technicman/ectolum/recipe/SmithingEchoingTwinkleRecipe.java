@@ -8,6 +8,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleSmithingRecipe;
 import org.jspecify.annotations.NonNull;
 
+@SuppressWarnings("null")
 public class SmithingEchoingTwinkleRecipe extends SmithingToggleEchoingFlagRecipe {
 
     public SmithingEchoingTwinkleRecipe(Recipe.CommonInfo commonInfo, Ingredient template, Ingredient base, Ingredient addition) {

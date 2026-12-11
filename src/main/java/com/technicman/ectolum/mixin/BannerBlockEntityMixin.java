@@ -19,6 +19,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(BannerBlockEntity.class)
+@SuppressWarnings("null")
 public class BannerBlockEntityMixin extends BlockEntity implements BannerAccess {
 	@Unique
 	private BannerEffects ectolum$effects = BannerEffects.EMPTY;

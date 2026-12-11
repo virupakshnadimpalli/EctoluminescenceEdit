@@ -15,6 +15,7 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+@SuppressWarnings("null")
 public class Ectoluminescence implements ModInitializer {
 	public static final String MOD_ID = "ectolum";
 

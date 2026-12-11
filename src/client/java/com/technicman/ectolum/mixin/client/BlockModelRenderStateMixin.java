@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(BlockModelRenderState.class)
+@SuppressWarnings("null")
 public class BlockModelRenderStateMixin {
     @WrapOperation(
             method = "submitWithZOffset",

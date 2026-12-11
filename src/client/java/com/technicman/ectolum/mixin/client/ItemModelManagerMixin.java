@@ -24,6 +24,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import static net.minecraft.core.component.DataComponents.TRIM;
 
 @Mixin(ItemModelResolver.class)
+@SuppressWarnings("null")
 public class ItemModelManagerMixin {
     @Unique
     public void ectolum$applyEchoingKeyFrame(ItemStack stack, EchoingKeyframe keyframe, ArmorTrim original) {
