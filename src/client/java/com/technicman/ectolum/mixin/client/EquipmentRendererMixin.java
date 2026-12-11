@@ -12,6 +12,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
+import net.minecraft.client.renderer.rendertype.LayeringTransform;
+import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -117,6 +121,20 @@ public class EquipmentRendererMixin {
 
     @Unique
     private static RenderType ectolum$translucentArmorTrim(Identifier texture) {
-        return ECTOLUM$TRANSLUCENT_TRIM_TYPES.computeIfAbsent(texture, RenderTypes::entityTranslucent);
+        return ECTOLUM$TRANSLUCENT_TRIM_TYPES.computeIfAbsent(texture, id -> {
+            RenderSetup setup = RenderSetup.builder(
+                            stage -> RenderPipelines.entity(new RenderPipelines.EntityParameters(
+                                    EntityRenderPipelineVariant.TRANSLUCENT,
+                                    stage)))
+                    .withTexture("Sampler0", id)
+                    .useLightmap()
+                    .useOverlay()
+                    .affectsCrumbling()
+                    .sortOnUpload()
+                    .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
+                    .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
+                    .createRenderSetup();
+            return RenderType.create("ectolum_armor_trim_translucent", setup);
+        });
     }
 }
